@@ -1,0 +1,51 @@
+import type { Project } from './types';
+export const seedProjects: Project[] = [
+  {
+    id: 'litera',
+    slug: 'litera-smart-library',
+    title: 'LITERA',
+    category: 'Web application',
+    summary: 'A smarter home for the school library.',
+    description:
+      'LITERA Smart Library is a digital library management system for SMAN 4 Tangerang Selatan. A real-world exploration of bringing library management into a database-driven web application.',
+    technologies: [],
+    image_url: null,
+    github_url: null,
+    live_url: 'https://litera-sman4.vercel.app/',
+    status: 'published',
+    featured: true,
+    sort_order: 0,
+  },
+  {
+    id: 'indscript',
+    slug: 'indscript-community',
+    title: 'Indscript Community',
+    category: 'Community',
+    summary: 'Connecting people. Keeping things organised.',
+    description:
+      'A community platform with member registration and approval management. The project brings the public registration experience and the administrative approval workflow into one web platform.',
+    technologies: [],
+    image_url: null,
+    github_url: null,
+    live_url: 'https://byirsyad.web.id/',
+    status: 'published',
+    featured: true,
+    sort_order: 1,
+  },
+  {
+    id: 'pride',
+    slug: 'pride-industri-2026',
+    title: 'PRIDE Industri 2026',
+    category: 'Event website',
+    summary: 'From the first sign-up to the final check-in.',
+    description:
+      'An event website for PRIDE Industri 2026, featuring competition registration, administration dashboards, and QR-based attendance. Built around the practical needs of running an event online and on the ground.',
+    technologies: [],
+    image_url: null,
+    github_url: null,
+    live_url: 'https://prideindustri.web.id/',
+    status: 'published',
+    featured: true,
+    sort_order: 2,
+  },
+];
