@@ -1,6 +1,6 @@
 # Syad | Personal portfolio
 
-A custom, cinematic portfolio for Muhammad Irsyad Andika. Next.js 16.4.4, React 19.3.1, TypeScript, custom CSS, and Supabase. Designed for GitHub + Vercel. No UI framework, animation library, paid API, or service-role key.
+A custom, cinematic portfolio for Muhammad Irsyad Andika. Next.js 16.4.6, React 19.3.1, TypeScript, custom CSS, and Supabase. Designed for GitHub + Vercel. No UI framework, animation library, paid API, or service-role key.
 
 ## Run locally
 
