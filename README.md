@@ -36,9 +36,9 @@ The owner-supplied sticky scroll reference now powers “Things I actually work 
 
 The hanging rope lamp switches the site between the original dark palette and a warm day palette. Pull the bulb down and release to toggle, or click it / use Enter or Space. Short pulls return without switching. The cord uses pointer capture, a damped spring, and a larger touch target; reduced-motion preferences disable the bounce. The preference is stored locally as `syad-theme` and applied before hydration. No account, network request, or new dependency is needed. A compact lamp remains available on other pages.
 
-## Contact ticket footer
+## Loopback footer
 
-The footer adapts the supplied tear-off boarding pass into a personal Project pass: Idea → Build, Syad, Indonesia, and the owner's real email. Its directory layout places the ticket on the left, Explore and Connect columns on the right, then copyright, a halftone paper-plane ornament, and Back to top below. Day mode uses a stronger kraft colour, ink outline, and larger text for separation from the page. Dragging the right stub reveals progressive perforations; a short pull snaps back, while a full tear drops the stub and reveals an email link. The stage allows overflow so the falling stub is not sliced off by a rectangular container edge. Click, Enter, and Space also work, and Reset ticket restores it. The main email and Contact page link remain accessible throughout. Responsive sizing uses CSS grid rather than shrinking the whole ticket. Reduced motion skips the drop animation. No demo autoplay, sound, or extra libraries are included.
+The compact footer uses 25svh, bounded between 150 and 240px, and closes with a sculpted cobalt loopback ribbon and a lime return tab. The ribbon tugs and its dotted seam rewinds on hover or keyboard focus. Its single native Back to top link works with keyboard, touch, and without JavaScript. Reduced motion disables the animation. The oversized wordmark, repeated page navigation, email, copy control, and social links are removed; the existing contact section keeps those contact actions. Only a short closing line and copyright remain beside the ribbon. Both themes and 320px screens are supported. No dependencies or continuous idle rendering are added.
 
 ## Desktop smooth scrolling
 

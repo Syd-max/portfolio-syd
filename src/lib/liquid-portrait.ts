@@ -62,14 +62,22 @@ const fragmentSource = `
   void main() {
     // Only shade the water surface: the portrait is never sampled or displaced.
     vec3 water = surface(v_uv);
-    vec3 normal = normalize(vec3(-water.yz * 1.15, 1.0));
     float activity = smoothstep(0.012, 0.24, length(water.yz));
+    if (activity <= 0.0) {
+      gl_FragColor = vec4(0.0);
+      return;
+    }
+    vec3 normal = normalize(vec3(-water.yz * 1.15, 1.0));
     vec3 reflection = reflect(vec3(0.0, 0.0, -1.0), normal);
     vec3 light = normalize(vec3(-0.4, 0.55, 0.8));
-    float sunlight = pow(max(dot(reflection, light), 0.0), 24.0);
-    float skylight = pow(max(dot(reflection, normalize(vec3(0.65, -0.2, 0.8))), 0.0), 9.0);
-    float fresnel = pow(1.0 - normal.z, 2.0);
-    float caustic = pow(max(0.0, dot(normal.xy, vec2(0.65, -0.76))), 3.0);
+    float sunDot = max(dot(reflection, light), 0.0);
+    float skyDot = max(dot(reflection, normalize(vec3(0.65, -0.2, 0.8))), 0.0);
+    float sunlight = sunDot > 0.0 ? pow(sunDot, 24.0) : 0.0;
+    float skylight = skyDot > 0.0 ? pow(skyDot, 9.0) : 0.0;
+    float oneMinusZ = max(1.0 - normal.z, 0.0);
+    float fresnel = oneMinusZ * oneMinusZ;
+    float causticDot = max(0.0, dot(normal.xy, vec2(0.65, -0.76)));
+    float caustic = causticDot * causticDot * causticDot;
     float highlight = sunlight * 0.95 + skylight * 0.42 + caustic * 0.44;
     float shadow = max(0.0, dot(normal.xy, vec2(-0.65, 0.76))) * 0.34;
     float alpha = clamp((highlight * 0.85 + shadow + fresnel * 0.18 + 0.035)
@@ -77,7 +85,7 @@ const fragmentSource = `
     vec3 reflectedLight = mix(vec3(0.7, 0.86, 0.9), vec3(1.0, 0.98, 0.9), sunlight);
     vec3 colour = mix(vec3(0.025, 0.09, 0.105), reflectedLight,
       highlight / max(highlight + shadow * 0.7 + 0.035, 0.001));
-    gl_FragColor = vec4(colour, alpha);
+    gl_FragColor = vec4(colour * alpha, alpha);
   }
 
 `;
@@ -90,7 +98,7 @@ export function attachLiquidPortrait(stage: HTMLElement, canvas: HTMLCanvasEleme
   if (motion.matches || !pointer.matches) return;
   const gl = canvas.getContext('webgl', {
     alpha: true,
-    premultipliedAlpha: false,
+    premultipliedAlpha: true,
     antialias: false,
     depth: false,
     powerPreference: 'low-power',
@@ -169,6 +177,10 @@ export function attachLiquidPortrait(stage: HTMLElement, canvas: HTMLCanvasEleme
     inside = false;
     canvas.style.opacity = '0';
     canvas.dataset.waterActive = 'false';
+    if (!gl.isContextLost()) {
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
   };
   const rebuild = () => {
     if (disposed || gl.isContextLost()) return;
@@ -180,6 +192,8 @@ export function attachLiquidPortrait(stage: HTMLElement, canvas: HTMLCanvasEleme
     canvas.height = Math.max(1, Math.round(box.height * scale));
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform1f(aspectLocation, box.width / box.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     ready = true;
     canvas.dataset.waterRenderer = 'webgl-overlay';
   };
@@ -215,20 +229,25 @@ export function attachLiquidPortrait(stage: HTMLElement, canvas: HTMLCanvasEleme
       }
     }
     strokes = strokes.filter((stroke) => now - stroke.time < SETTLE_MS);
-    values.fill(0);
-    lives.fill(0);
-    strokes.forEach((stroke, index) => {
-      const age = (now - stroke.time) / SETTLE_MS;
-      const enter = Math.min(1, (now - stroke.time) / 95);
-      const fade = enter * enter * (3 - 2 * enter) * Math.pow(1 - age, 1.6);
-      const strength = Math.min(1, Math.hypot(stroke.dx, stroke.dy) * 32) * fade;
-      values.set([stroke.x, stroke.y, stroke.dx, stroke.dy], index * 4);
-      lives.set([age, strength], index * 2);
-    });
-    gl.uniform4fv(strokeLocation, values);
-    gl.uniform2fv(lifeLocation, lives);
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
-    canvas.style.opacity = '1';
+    if (strokes.length) {
+      values.fill(0);
+      lives.fill(0);
+      strokes.forEach((stroke, index) => {
+        const age = (now - stroke.time) / SETTLE_MS;
+        const enter = Math.min(1, (now - stroke.time) / 95);
+        const fade = enter * enter * (3 - 2 * enter) * Math.pow(1 - age, 1.6);
+        const strength = Math.min(1, Math.hypot(stroke.dx, stroke.dy) * 32) * fade;
+        values.set([stroke.x, stroke.y, stroke.dx, stroke.dy], index * 4);
+        lives.set([age, strength], index * 2);
+      });
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform4fv(strokeLocation, values);
+      gl.uniform2fv(lifeLocation, lives);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      canvas.style.opacity = '1';
+    } else {
+      canvas.style.opacity = '0';
+    }
     if (strokes.length || (target && now - target.time < 160)) {
       canvas.dataset.waterActive = 'true';
       frame = requestAnimationFrame(render);

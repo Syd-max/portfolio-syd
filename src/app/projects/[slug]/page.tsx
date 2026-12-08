@@ -37,6 +37,18 @@ export default async function ProjectDetail({ params }: Props) {
         <h2>Behind the build</h2>
         <div>
           <p className="project-description">{project.description}</p>
+          {project.metrics && project.metrics.length > 0 && (
+            <div className="project-links" style={{ marginBottom: 18 }}>
+              {project.metrics.map((m) => (
+                <div key={m.label} style={{ minWidth: 130 }}>
+                  <p className="muted" style={{ fontSize: 12, marginBottom: 4 }}>
+                    {m.label}
+                  </p>
+                  <strong style={{ fontSize: 22, letterSpacing: '-0.03em' }}>{m.value}</strong>
+                </div>
+              ))}
+            </div>
+          )}
           {project.technologies.length > 0 && (
             <>
               <h3>The toolkit</h3>
@@ -55,7 +67,22 @@ export default async function ProjectDetail({ params }: Props) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Visit live site <Arrow diagonal />
+                {project.live_url.includes('figma.com')
+                  ? 'Open in Figma'
+                  : project.live_url.includes('youtu')
+                    ? 'Watch on YouTube'
+                    : 'Visit live site'}{' '}
+                <Arrow diagonal />
+              </a>
+            )}
+            {project.secondary_url && (
+              <a
+                className="button button-secondary"
+                href={project.secondary_url.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {project.secondary_url.label} <Arrow diagonal />
               </a>
             )}
             {project.github_url && (
@@ -82,7 +109,7 @@ export default async function ProjectDetail({ params }: Props) {
             <span>A look at the real thing</span>
             <span>Public website / Captured November 2026</span>
           </figcaption>
-          <img src={screenshot.src} alt={screenshot.alt} width={1280} height={720} loading="lazy" />
+          <img src={screenshot.src} alt={screenshot.alt} width={1280} height={840} loading="lazy" />
         </figure>
       )}
       {next && next.slug !== project.slug && (

@@ -1,0 +1,1315 @@
+@font-face {
+  font-family: BookSerif;
+  src: url('/fonts/intro-cormorant.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.deskStage {
+  --paper-bg: #f6f8fc;
+  --paper-ink: #101738;
+  --paper-muted: #505c84;
+  --paper-rule: #d3dcf0;
+  --accent-orange: #c9e24c;
+  --terracotta: #2563eb;
+  --ui-dark: rgba(14, 19, 48, 0.88);
+  --ui-border: rgba(127, 178, 255, 0.24);
+  --desk-bg: #0b0f26;
+  --book-w: min(77vw, 950px);
+  --book-h: min(65dvh, 590px);
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  padding: 88px 24px 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 2200px;
+  background-color: var(--desk-bg);
+  user-select: none;
+  transition: background-color 0.55s ease;
+}
+
+:global(html[data-theme='day']) .deskStage {
+  --desk-bg: #e7ecf7;
+  --accent-orange: #2563eb;
+  --ui-dark: rgba(14, 19, 48, 0.9);
+}
+
+.woodCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.deskVignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 86% 10%, rgba(255, 240, 216, 0.1) 0%, transparent 46%),
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(220, 228, 232, 0.04) 0%,
+      rgba(10, 11, 12, 0.58) 100%
+    );
+  transition: background 0.55s ease;
+}
+
+:global(html[data-theme='day']) .deskVignette {
+  background:
+    radial-gradient(circle at 86% 10%, rgba(255, 252, 244, 0.34) 0%, transparent 46%),
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(255, 248, 238, 0.2) 0%,
+      rgba(86, 78, 66, 0.22) 100%
+    );
+}
+
+/* Tactile desk blotter mat & organic studio props framing the open book */
+.deskBlotter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--book-w) + 64px);
+  height: calc(var(--book-h) + 28px);
+  transform: translate(-50%, calc(-50% - 4px)) rotateX(12deg);
+  border-radius: 8px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(155deg, rgba(16, 22, 58, 0.92) 0%, rgba(9, 12, 36, 0.95) 100%);
+  border: 1px solid rgba(109, 165, 255, 0.22);
+  box-shadow:
+    inset 0 0 0 6px rgba(214, 255, 0, 0.03),
+    0 20px 40px rgba(4, 6, 20, 0.55);
+}
+
+:global(html[data-theme='day']) .deskBlotter {
+  background: linear-gradient(155deg, rgba(217, 225, 243, 0.9) 0%, rgba(203, 213, 236, 0.94) 100%);
+  border-color: rgba(0, 87, 255, 0.18);
+  box-shadow:
+    inset 0 0 0 6px rgba(0, 87, 255, 0.04),
+    0 18px 36px rgba(11, 15, 45, 0.14);
+}
+
+.deskBotanicalShadow {
+  position: fixed;
+  top: -24px;
+  left: -20px;
+  width: min(36vw, 440px);
+  height: min(46vh, 380px);
+  z-index: 2;
+  pointer-events: none;
+  color: rgba(6, 7, 8, 0.34);
+  filter: blur(14px);
+  transform-origin: top left;
+  animation: botanicalSway 18s ease-in-out infinite alternate;
+}
+
+:global(html[data-theme='day']) .deskBotanicalShadow {
+  color: rgba(58, 48, 34, 0.14);
+  filter: blur(16px);
+}
+
+@keyframes botanicalSway {
+  0% {
+    transform: rotate(0deg) translate(0px, 0px);
+  }
+  100% {
+    transform: rotate(1.6deg) translate(6px, 4px);
+  }
+}
+
+.bookmarkRibbon {
+  position: absolute;
+  left: calc(50% - 11px);
+  bottom: -11px;
+  width: 11px;
+  height: 15px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.34);
+  transform: translateZ(-2px) rotate(-6deg);
+}
+
+/* ==========================================================
+   2. 3D OPEN PHOTO BOOK ASSEMBLY
+   ========================================================== */
+.bookRig {
+  position: relative;
+  z-index: 10;
+  width: var(--book-w);
+  height: var(--book-h);
+  transform-style: preserve-3d;
+  transform: translateY(-6px) rotateX(12deg);
+  animation: bookOpenSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@keyframes bookOpenSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotateX(22deg) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-6px) rotateX(12deg) scale(1);
+  }
+}
+
+.bookRig.isClosed {
+  transform: translateY(-2px) translateX(-18%) rotateX(13deg) scale(0.95);
+}
+
+.bookShadow {
+  position: absolute;
+  inset: 14px -10px -22px -10px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 4, 1, 0.72) 0%,
+    rgba(10, 4, 1, 0.42) 55%,
+    transparent 80%
+  );
+  filter: blur(18px);
+  transform: translateZ(-24px);
+  pointer-events: none;
+  transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bookRig.isClosed .bookShadow {
+  left: 50%;
+  right: -12px;
+}
+
+.bookHardcover {
+  position: absolute;
+  inset: -4px -8px -8px -8px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    #18225c 0%,
+    #0e143b 49%,
+    #06081c 50%,
+    #0e143b 51%,
+    #18225c 100%
+  );
+  box-shadow:
+    0 18px 34px rgba(4, 6, 20, 0.6),
+    inset 0 1px 1px rgba(109, 165, 255, 0.22);
+  transform: translateZ(-6px);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.bookRig.isClosed .bookHardcover {
+  opacity: 0;
+}
+
+.pageStackRim {
+  position: absolute;
+  top: 2px;
+  bottom: -3px;
+  width: 10px;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    90deg,
+    #e6dfd3 0px,
+    #e6dfd3 1px,
+    #c9c0b1 1px,
+    #c9c0b1 2px
+  );
+}
+
+.pageStackRimLeft {
+  left: -5px;
+  border-radius: 2px 0 0 2px;
+  transform: skewY(-12deg);
+}
+
+.pageStackRimRight {
+  right: -5px;
+  border-radius: 0 2px 2px 0;
+  transform: skewY(12deg);
+}
+
+.bookSpread {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform-style: preserve-3d;
+  transform: translateZ(2px);
+  border-radius: 3px;
+  touch-action: none;
+}
+
+.bookSpread img,
+.bookSpread a {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.bookSpread img {
+  pointer-events: none;
+}
+
+.bookPage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(255, 255, 255, 0.32),
+    rgba(198, 182, 158, 0.08) 72%,
+    rgba(160, 140, 114, 0.14) 100%
+  );
+  transform: translateZ(0.1px);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.leftPage {
+  border-radius: 3px 0 0 3px;
+  box-shadow: inset -26px 0 34px -18px rgba(25, 16, 10, 0.24);
+}
+
+.rightPage {
+  border-radius: 0 3px 3px 0;
+  box-shadow: inset 26px 0 34px -18px rgba(25, 16, 10, 0.22);
+}
+
+.spineGutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  margin-left: -22px;
+  z-index: 40;
+  transform: translateZ(1.6px);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(20, 12, 6, 0.14) 38%,
+    rgba(12, 7, 3, 0.34) 50%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(20, 12, 6, 0.12) 66%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Dynamic ambient page shadow cast onto static pages during flip */
+.pageTurnShadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  will-change: opacity;
+}
+
+.pageTurnShadowLeft {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 10, 4, 0) 35%,
+    rgba(18, 10, 4, 0.22) 82%,
+    rgba(18, 10, 4, 0.42) 100%
+  );
+}
+
+.pageTurnShadowRight {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 10, 4, 0.42) 0%,
+    rgba(18, 10, 4, 0.22) 18%,
+    rgba(18, 10, 4, 0) 65%
+  );
+}
+
+/* ==========================================================
+   3. 3D FLEXIBLE 4-STRIP CURVED PAPER FLIP ENGINE
+   ========================================================== */
+.flipSheet {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  z-index: 25;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.flipSheet.flipNext {
+  right: 0;
+  transform-origin: left center;
+}
+
+.flipSheet.flipPrev {
+  left: 0;
+  transform-origin: right center;
+}
+
+.flipStripNode {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* First node is 25% of turning half-page; child nodes inherit 100% of that 25% */
+.flipStripRoot {
+  width: 25%;
+}
+
+.flipSheet.flipNext .flipStripRoot {
+  left: 0;
+  transform-origin: left center;
+}
+
+.flipSheet.flipPrev .flipStripRoot {
+  right: 0;
+  transform-origin: right center;
+}
+
+.flipStripChildNext {
+  width: 100%;
+  left: calc(100% - 0.5px);
+  transform-origin: left center;
+}
+
+.flipStripChildPrev {
+  width: 100%;
+  right: calc(100% - 0.5px);
+  transform-origin: right center;
+}
+
+.flipStripFace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--paper-bg);
+  outline: 1px solid transparent;
+}
+
+.flipStripFront {
+  transform: translateZ(0.45px);
+}
+
+.flipStripBack {
+  transform: rotateY(180deg) translateZ(0.45px);
+}
+
+.flipStripPageWrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 400%;
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(255, 255, 255, 0.32),
+    rgba(198, 182, 158, 0.08) 72%,
+    rgba(160, 140, 114, 0.14) 100%
+  );
+}
+
+/* Continuous spine crease shadow carried on the turning leaf so page shading matches static pages */
+.flipSpineCreaseLeft,
+.flipSpineCreaseRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.flipSpineCreaseLeft {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(25, 16, 10, 0.14) 0%,
+    rgba(25, 16, 10, 0.06) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.flipSpineCreaseRight {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(25, 16, 10, 0.14) 0%,
+    rgba(25, 16, 10, 0.06) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.flipSideLeft,
+.flipSideRight {
+  /* Marker classes matching .leftPage / .rightPage padding inside 3D flip strips */
+}
+
+/* Full-page continuous specular curve sheen (rendered across 400% page wrap so no strip seams appear) */
+.flipLightingFull {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+}
+
+.flipLightingSpineLeft {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 14, 6, 0.22) 0%,
+    rgba(255, 250, 240, 0.14) 38%,
+    rgba(255, 250, 240, 0.2) 58%,
+    rgba(24, 14, 6, 0.1) 100%
+  );
+}
+
+.flipLightingSpineRight {
+  background: linear-gradient(
+    270deg,
+    rgba(24, 14, 6, 0.22) 0%,
+    rgba(255, 250, 240, 0.14) 38%,
+    rgba(255, 250, 240, 0.2) 58%,
+    rgba(24, 14, 6, 0.1) 100%
+  );
+}
+
+/* ==========================================================
+   4. PRECISION EDITORIAL SPREAD SYSTEM & TYPOGRAPHY
+   ========================================================== */
+.pageInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--paper-ink);
+}
+
+.endpaperOrange {
+  position: relative;
+  overflow: hidden;
+  background-color: #10173e;
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(37, 99, 235, 0.24), transparent 48%),
+    radial-gradient(circle at 18% 78%, rgba(203, 228, 82, 0.09), transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(145deg, #161f52 0%, #10173e 55%, #0a0e28 100%);
+  box-shadow: inset -28px 0 38px -18px rgba(4, 6, 18, 0.56);
+  padding: 22px 30px 22px 22px;
+  color: rgba(244, 246, 251, 0.9);
+  display: flex;
+}
+
+.folioInlayBand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48%;
+  height: 52%;
+  background: linear-gradient(160deg, rgba(37, 99, 235, 0.22) 0%, rgba(203, 228, 82, 0.07) 100%);
+  border-bottom-left-radius: 90px;
+  pointer-events: none;
+}
+
+.folioFrame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(127, 178, 255, 0.28);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.folioHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(127, 178, 255, 0.2);
+}
+
+.endpaperTag {
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(244, 246, 251, 0.78);
+}
+
+.folioCameoRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.folioCameoWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.folioCameoFrame {
+  width: 96px;
+  height: 118px;
+  padding: 5px;
+  background: #f4f6fb;
+  border: 1px solid rgba(203, 228, 82, 0.55);
+  box-shadow: 0 10px 24px rgba(4, 6, 18, 0.45);
+}
+
+.folioCameoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  filter: saturate(0.92) contrast(1.04);
+  display: block;
+}
+
+.folioCameoCap {
+  font-family: ui-monospace, monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cbe452;
+}
+
+.folioTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.endpaperMark {
+  font-family: HeroDisplay, var(--font);
+  font-size: clamp(27px, 2.75vw, 37px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.01;
+  color: #f4f6fb;
+}
+
+.endpaperMarkSerif {
+  display: block;
+  font-family: BookSerif, Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.16em;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+  color: #cbe452;
+  margin: 2px 0;
+}
+
+.folioSubRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.folioSub {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(241, 240, 233, 0.78);
+  letter-spacing: -0.005em;
+}
+
+.folioPaletteSwatches {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.folioSwatch {
+  width: 10px;
+  height: 4px;
+  border-radius: 999px;
+}
+
+/* Asymmetric spine-aware padding so text & cards never crowd the center fold or outer book edge */
+.editorialPad {
+  padding: 32px 42px 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 12px;
+}
+
+.leftPage .editorialPad,
+.flipSideLeft .editorialPad {
+  /* more padding near center spine fold (44px) and clean outer margin (38px) */
+  padding: 32px 44px 46px 38px;
+}
+
+.rightPage .editorialPad,
+.flipSideRight .editorialPad {
+  /* more padding near center spine fold (44px) and clean outer margin (38px) */
+  padding: 32px 38px 46px 44px;
+}
+
+.pageTopGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.pageKicker {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 6px;
+}
+
+.pageNum {
+  position: absolute;
+  bottom: 14px;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: var(--paper-muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  z-index: 4;
+}
+
+.pageNumLeft {
+  left: 38px;
+}
+
+.pageNumRight {
+  right: 38px;
+}
+
+.contentsHeading {
+  font-family: HeroDisplay, var(--font);
+  font-size: clamp(25px, 2.4vw, 31px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  margin-bottom: 6px;
+  color: var(--paper-ink);
+}
+
+.contentsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.contentsItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(218, 210, 197, 0.45);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #2f2c28;
+  padding: 4.5px 0;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.contentsItem:hover {
+  color: var(--terracotta);
+  transform: translateX(4px);
+}
+
+.contentsItemSpacerTop {
+  margin-top: 6px;
+}
+
+.contentsItem span:last-child {
+  font-family: ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--paper-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.specTitle {
+  font-family: HeroDisplay, var(--font);
+  font-size: clamp(23px, 2.4vw, 31px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  margin-bottom: 12px;
+  color: var(--paper-ink);
+}
+
+.specDesc {
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: #46413b;
+}
+
+/* Mid-page editorial quote/note to prevent hollow vertical gap */
+.midCallout {
+  border-left: 2px solid var(--terracotta);
+  padding: 4px 0 4px 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--paper-muted);
+}
+
+.specTable,
+.aboutList {
+  display: flex;
+  flex-direction: column;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--paper-rule);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.specRow:last-child {
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.specKey {
+  font-family: ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--paper-muted);
+}
+
+.specVal {
+  color: var(--paper-ink);
+  font-weight: 500;
+}
+
+.aboutRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--paper-rule);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.aboutRow:last-child {
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.aboutRow strong {
+  font-weight: 600;
+  color: var(--paper-ink);
+  white-space: nowrap;
+}
+
+.aboutRow span {
+  color: var(--paper-muted);
+  text-align: right;
+}
+
+/* Right-page portrait aligned with left-page editorial rail */
+.portraitFrame {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid var(--paper-rule);
+  background: #2b1d15;
+}
+
+.portraitImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 68%;
+  display: block;
+}
+
+.portraitCaption {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--paper-muted);
+  text-align: center;
+}
+
+.specimenPlate {
+  flex: 1;
+  min-height: 0;
+  border-radius: 3px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--paper-rule);
+}
+
+.specimenPoster {
+  background: linear-gradient(140deg, #1b1917 0%, #2c241e 100%);
+  color: #f4efe6;
+  border-color: rgba(27, 25, 23, 0.22);
+}
+
+.specimenOrange {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(203, 228, 82, 0.14), transparent 46%),
+    linear-gradient(135deg, #10173e 0%, #1a2b78 58%, #2563eb 100%);
+  color: #f4f6fb;
+  border-color: rgba(37, 99, 235, 0.42);
+}
+
+.specimenLight {
+  background: #eaf0fb;
+  color: var(--paper-ink);
+}
+
+.specimenKicker {
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.74;
+}
+
+.specimenBig {
+  font-family: HeroDisplay, var(--font);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.specimenChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.specimenChip {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  opacity: 0.88;
+}
+
+.specimenFoot {
+  font-size: 11px;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+.insetCaptionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.insetCaptionTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--paper-ink);
+}
+
+.insetCaptionBody {
+  font-size: 11.5px;
+  line-height: 1.54;
+  color: #55504a;
+}
+
+.stackOverview,
+.certGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.certStack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.certStackTight {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.stackBox,
+.certCard {
+  background: #ebf0fa;
+  border: 1px solid var(--paper-rule);
+  border-radius: 3px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.certCard {
+  flex: 0 0 auto;
+}
+
+.certStackTight .certCard {
+  flex: 0 0 auto;
+}
+
+.certCardMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.certCardText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.certIssuerBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid rgba(27, 25, 23, 0.12);
+  box-shadow: 0 2px 6px rgba(27, 25, 23, 0.1);
+}
+
+.certIssuerBadgeWide {
+  width: 52px;
+  height: 30px;
+  padding: 4px 6px;
+}
+
+.certIssuerImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.stackBoxTitle {
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  font-weight: 600;
+}
+
+.stackBoxItems {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--paper-ink);
+  font-weight: 500;
+}
+
+.certCardMeta {
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+  line-height: 1.25;
+}
+
+.certCardTitle {
+  font-family: HeroDisplay, var(--font);
+  font-size: clamp(12px, 1vw, 13px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--paper-ink);
+  overflow-wrap: break-word;
+}
+
+.certCardFoot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--paper-muted);
+}
+
+.certCardId {
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  color: var(--paper-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.certCardLink {
+  font-size: 10px;
+  color: var(--terracotta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   5. FLOATING UI CHROME (BOTTOM NAV, RIGHT RAIL)
+   ========================================================== */
+.bottomNavWrap {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navPillGroup {
+  display: flex;
+  align-items: center;
+  background: var(--ui-dark);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.navArrowBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.navArrowBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.navArrowBtn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.navChapterPill {
+  min-width: 158px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #f7f3eb;
+  letter-spacing: -0.01em;
+}
+
+.rightRail {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.railTrack {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: 3px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+:global(html[data-theme='day']) .railTrack {
+  background: rgba(41, 40, 33, 0.22);
+}
+
+.railProgressDot {
+  position: absolute;
+  left: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-orange) 22%, transparent);
+  transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.railLink {
+  position: relative;
+  z-index: 2;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: rgba(255, 255, 255, 0.54);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s ease;
+}
+
+:global(html[data-theme='day']) .railLink {
+  color: rgba(41, 40, 33, 0.58);
+}
+
+.railLink:hover,
+.railLink.active {
+  color: #ffffff;
+}
+
+:global(html[data-theme='day']) .railLink:hover,
+:global(html[data-theme='day']) .railLink.active {
+  color: #1b1917;
+}
+
+.railDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--desk-bg);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+:global(html[data-theme='day']) .railDot {
+  border-color: rgba(41, 40, 33, 0.34);
+}
+
+.railLink.active .railDot {
+  border-color: transparent;
+  background: transparent;
+}
+
+@media (max-width: 900px) {
+  .deskStage {
+    --book-w: 92vw;
+    --book-h: 54dvh;
+    padding: 88px 12px 72px;
+  }
+  .deskBlotter,
+  .rightRail {
+    display: none;
+  }
+  .endpaperOrange {
+    padding: 14px 18px 14px 14px;
+  }
+  .folioFrame {
+    padding: 12px 14px;
+  }
+  .folioCameoFrame {
+    width: 68px;
+    height: 82px;
+  }
+  .editorialPad,
+  .leftPage .editorialPad,
+  .rightPage .editorialPad {
+    padding: 22px 20px 32px;
+  }
+  .bottomNavWrap {
+    bottom: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookRig,
+  .bookShadow,
+  .railProgressDot,
+  .deskBotanicalShadow {
+    transition: none;
+    animation: none;
+  }
+}

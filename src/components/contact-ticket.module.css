@@ -1,8 +1,8 @@
 .stage {
-  --ticket: #ded0b9;
-  --ticket-ink: #332b22;
-  --ticket-muted: #665945;
-  --ticket-edge: #a28a6566;
+  --ticket: #f4f6fb;
+  --ticket-ink: #101738;
+  --ticket-muted: #505d85;
+  --ticket-edge: #c7d3ee;
   --stub-width: clamp(100px, 11vw, 144px);
   position: relative;
   min-width: 0;
@@ -12,13 +12,13 @@
   overflow: visible;
 }
 :global(html[data-theme='day']) .stage {
-  --ticket: #cfb58e;
-  --ticket-ink: #2a2118;
-  --ticket-muted: #54412d;
-  --ticket-edge: #8b6c45;
+  --ticket: #0e1330;
+  --ticket-ink: #f4f6fb;
+  --ticket-muted: #9aa7cf;
+  --ticket-edge: #273264;
 }
 :global(html[data-theme='day']) .assembly {
-  filter: drop-shadow(0 12px 14px #5c40262b) drop-shadow(0 2px 1px #5c402638);
+  filter: drop-shadow(0 12px 16px rgba(14, 19, 48, 0.18)) drop-shadow(0 2px 2px rgba(37, 99, 235, 0.1));
 }
 .maskDefinitions {
   position: absolute;
@@ -65,7 +65,10 @@
 .route svg {
   width: 27px;
   height: 27px;
-  color: #8c6e4b;
+  color: #2563eb;
+}
+:global(html[data-theme='day']) .route svg {
+  color: #cbe452;
 }
 .details {
   margin: auto 0 17px;
@@ -162,7 +165,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #a4937c;
+  background: #8a99c4;
   transform: translateY(-50%);
 }
 .revealed {
@@ -183,7 +186,10 @@
 .revealed svg {
   width: 24px;
   height: 24px;
-  color: var(--orange);
+  color: var(--lime);
+}
+:global(html[data-theme='day']) .revealed svg {
+  color: var(--cobalt);
 }
 .assembly[data-detached='true'] .main {
   border-radius: 17px 0 0 17px;

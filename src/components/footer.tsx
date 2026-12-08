@@ -1,60 +1,51 @@
-import Link from 'next/link';
 import { profile } from '@/lib/profile';
-import { Arrow } from './icons';
-import { ContactTicket } from './contact-ticket';
 import styles from './footer.module.css';
+
 export function Footer() {
   return (
     <footer className={`site-footer ${styles.footer}`}>
-      <div className={styles.directory}>
-        <div className={styles.contact}>
-          <h2>Have something in mind?</h2>
-          <ContactTicket email={profile.email} />
-        </div>
-        <nav className={styles.linkColumn} aria-labelledby="footer-explore">
-          <h3 id="footer-explore">Explore</h3>
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-          <Link href="/projects">Projects</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
-        <nav className={styles.linkColumn} aria-labelledby="footer-connect">
-          <h3 id="footer-connect">Connect</h3>
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub <Arrow diagonal />
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn <Arrow diagonal />
-          </a>
-          <a href={`mailto:${profile.email}`}>
-            Email <Arrow diagonal />
-          </a>
-        </nav>
-      </div>
-      <div className={styles.bottom}>
-        <div className={styles.signature}>
-          <p>© {new Date().getFullYear()} Syad</p>
-          <span>Made with curiosity. Built in Indonesia.</span>
-        </div>
-        <svg className={styles.postmark} viewBox="0 0 180 110" fill="none" aria-hidden="true">
+      <p className={styles.closing}>That's a wrap<span>.</span></p>
+      <a className={styles.rewind} href="#top" aria-label="Back to top">
+        <svg className={styles.ribbon} viewBox="0 0 900 230" fill="none" aria-hidden="true">
           <defs>
-            <pattern id="footer-postmark-dots" width="5" height="5" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r=".85" fill="currentColor" />
-            </pattern>
+            <linearGradient id="footer-tape" x1="260" y1="45" x2="590" y2="200" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#3158e7" />
+              <stop offset=".35" stopColor="#7eacff" />
+              <stop offset=".6" stopColor="#1b3cc1" />
+              <stop offset="1" stopColor="#0b207d" />
+            </linearGradient>
+            <linearGradient id="footer-return" x1="568" y1="183" x2="611" y2="77" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#203cb1" />
+              <stop offset=".5" stopColor="#3e75ff" />
+              <stop offset="1" stopColor="#8bb8ff" />
+            </linearGradient>
+            <linearGradient id="footer-tab" x1="721" y1="34" x2="822" y2="158" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#e5f7a3" />
+              <stop offset=".5" stopColor="#cbe452" />
+              <stop offset="1" stopColor="#a9c52b" />
+            </linearGradient>
           </defs>
-          <path d="m14 54 148-43-43 89-38-30-32 21 5-24Z" fill="url(#footer-postmark-dots)" />
-          <path
-            d="m54 67 108-56-81 59 38 30M49 91l32-21"
-            stroke="currentColor"
-            strokeWidth=".7"
-            opacity=".4"
-          />
-          <path d="M4 90h18M7 99h26" stroke="currentColor" strokeWidth=".7" opacity=".55" />
+          <g className={styles.tape}>
+            <path d="M-30 151H287C406 151 380 43 503 43c123 0 175 137 63 137-111 0-132-87 4-87h210" stroke="#050c2440" strokeWidth="49" transform="translate(0 12)" />
+            <path d="M-30 151H287C406 151 380 43 503 43c123 0 175 137 63 137-111 0-132-87 4-87h210" stroke="url(#footer-tape)" strokeWidth="43" />
+            <path d="M-30 131H287C405 131 381 23 503 23" stroke="#a6caff" strokeOpacity=".6" strokeWidth="1.5" />
+            <path d="M566 180c-111 0-132-87 4-87h210" stroke="#07113c" strokeWidth="47" />
+            <path d="M566 180c-111 0-132-87 4-87h210" stroke="url(#footer-return)" strokeWidth="43" />
+            <path d="M566 160c-80 0-92-46 4-46h210" stroke="#b9d4ff" strokeOpacity=".6" strokeWidth="1.5" />
+            <path className={styles.stitch} d="M-30 151H287C406 151 380 43 503 43" stroke="#d7e5ff" strokeOpacity=".65" strokeWidth="2" strokeDasharray="1 17" />
+          </g>
+          <g className={styles.tab}>
+            <path d="m719 37 125 11 12 117-125-10z" fill="#5b7019" />
+            <path d="m719 28 125 11 12 117-125-10z" fill="url(#footer-tab)" stroke="#edffc0" strokeWidth="1.5" />
+            <path d="m730 131 113 10" stroke="#8aa12c" />
+            <path d="m772 103 0-43m-17 17 17-17 17 17" stroke="#1b2b13" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" transform="rotate(5 772 83)" />
+            <circle cx="735" cy="43" r="2" fill="#6c8126" />
+            <circle cx="830" cy="52" r="2" fill="#6c8126" />
+          </g>
         </svg>
-        <a className={styles.toTop} href="#top">
-          Back to top <Arrow />
-        </a>
-      </div>
+        <span className={styles.action}>Back to top <span aria-hidden="true">↗</span></span>
+      </a>
+      <small className={styles.credit}>© {new Date().getFullYear()} {profile.preferredName}</small>
     </footer>
   );
 }

@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Arrow } from './icons';
 import styles from './portrait-hero.module.css';
 const links = [
   ['/', 'Home'],
@@ -53,11 +52,6 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        {!home && (
-          <Link className={styles.headerContact} href="/contact">
-            Let’s talk <Arrow diagonal />
-          </Link>
-        )}
       </header>
       {!home && <div className={styles.headerSpace} aria-hidden="true" />}
     </>

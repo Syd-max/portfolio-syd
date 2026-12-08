@@ -1,8 +1,88 @@
+# Dependencies and package-manager caches
 node_modules/
+.npm/
+
+# Next.js output and generated types
 .next/
-.env*
-!.env.example
+out/
+next-env.d.ts
 *.tsbuildinfo
+
+# Test output and build caches
+coverage/
+.nyc_output/
 playwright-report/
 test-results/
+blob-report/
+.cache/
+.turbo/
+.swc/
+
+# Environment files: only the root template is safe to share
+.env*
+!/.env.example
+
+# Private keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+service-account*.json
+service_account*.json
+*-firebase-adminsdk-*.json
+secrets.json
+secrets.*.json
+.secrets/
+.npmrc
+.netrc
+.git-credentials
+
+# Local cloud credentials and deployment state
+.aws/
+.ssh/
+.azure/
+.gcloud/
+.config/gcloud/
+.docker/
 .vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Logs, local databases, and backup files
+*.log
+logs/
+*.sqlite*
+*.db
+*.db-*
+*.dump
+*.bak
+*.backup
+*.orig
+*.rej
+/tmp/
+/temp/
+/backups/
+/backup/
+/.worktrees/
+
+# Editor and operating-system files
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local agent credentials and conversation data
+/.codex/auth.json
+/.codex/sessions/
+/.codex/history.jsonl
+/.codex/log/
+/.codex/*.sqlite*
+/.claude/settings.local.json
+/.claude/history.jsonl
+/.claude/projects/
